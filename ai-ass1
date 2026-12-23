@@ -1,0 +1,147 @@
+WEEK 1 – Machine Learning Fundamentals 🤖
+Focus: Understand Machine Learning basics, learn data preprocessing using Python, and prepare datasets for ML models.
+This week is important for your AIML learning because data cleaning and preprocessing are the first steps in building a Machine Learning project.
+I'll provide the assignments with Aim, Python Code, Explanation, and Expected Output, followed by the Titanic Survival Prediction mini project.
+1. What is Machine Learning?
+Machine Learning (ML) is a branch of Artificial Intelligence that enables computers to learn from data and make predictions or decisions without being explicitly programmed for every task.
+Three types of Machine Learning
+1. Supervised Learning
+Learns from labelled data.
+Example: Predicting house prices, spam detection.
+2. Unsupervised Learning
+Finds patterns in unlabelled data.
+Example: Customer grouping.
+3. Reinforcement Learning
+Learns through rewards and penalties.
+Example: Game-playing AI and robotics.
+2. Assignment 1 – Load Dataset Using Pandas
+Aim: To load a dataset using Pandas and display basic information and statistical summaries.
+import pandas as pd
+# Create a dataset
+data = {
+    "Name": ["Arun", "Priya", "Kumar", "Ravi"],
+    "Age": [20, 21, 19, 22],
+    "Marks": [85, 90, 75, 88]
+}
+df = pd.DataFrame(data)
+# Display dataset
+print("Dataset:")
+print(df)
+# Display information
+print("\nDataset Information:")
+df.info()
+# Display statistical summary
+print("\nStatistical Summary:")
+print(df.describe())
+Expected Output:
+Dataset:
+    Name  Age  Marks
+0   Arun   20     85
+1  Priya   21     90
+2  Kumar   19     75
+3   Ravi   22     88
+Statistical Summary:
+             Age      Marks
+count   4.000000   4.000000
+mean   20.500000  84.500000
+min    19.000000  75.000000
+max    22.000000  90.000000
+df.info() displays column names, data types, and non-null counts.
+df.describe() displays statistical information such as mean, minimum, maximum, and standard deviation.
+3. Assignment 2 – Handle Missing Data
+Aim: To handle missing values using mean and median imputation.
+import pandas as pd
+data = {
+    "Age": [20, 25, None, 30, 35],
+    "Marks": [80, None, 90, 70, 85]
+}
+df = pd.DataFrame(data)
+print("Original Dataset:")
+print(df)
+# Mean imputation
+df["Age"] = df["Age"].fillna(df["Age"].mean())
+# Median imputation
+df["Marks"] = df["Marks"].fillna(df["Marks"].median())
+print("\nAfter Handling Missing Values:")
+print(df)
+Expected Output:
+Original Dataset:
+    Age  Marks
+0  20.0   80.0
+1  25.0    NaN
+2   NaN   90.0
+3  30.0   70.0
+4  35.0   85.0
+After Handling Missing Values:
+    Age  Marks
+0  20.0   80.0
+1  25.0   82.5
+2  27.5   90.0
+3  30.0   70.0
+4  35.0   85.0
+Remember:
+- Mean = Average value.
+- Median = Middle value after sorting.
+- Mean is sensitive to extreme values; median is often preferable when data is skewed.
+4. Assignment 3 – Encoding Categorical Variables
+Aim: To convert categorical data into numerical values using LabelEncoder and OneHotEncoder.
+import pandas as pd
+from sklearn.preprocessing import LabelEncoder, OneHotEncoder
+data = {
+    "Gender": ["Male", "Female", "Male", "Female"],
+    "City": ["Chennai", "Madurai", "Trichy", "Chennai"]
+}
+df = pd.DataFrame(data)
+print("Original Dataset:")
+print(df)
+# Label Encoding
+le = LabelEncoder()
+df["Gender_Encoded"] = le.fit_transform(df["Gender"])
+# One Hot Encoding
+encoder = OneHotEncoder(sparse_output=False, handle_unknown="ignore")
+encoded = encoder.fit_transform(df[["City"]])
+encoded_df = pd.DataFrame(
+    encoded,
+    columns=encoder.get_feature_names_out(["City"])
+)
+result = pd.concat([df, encoded_df], axis=1)
+print("\nEncoded Dataset:")
+print(result)
+Expected Output:
+Original Dataset:
+   Gender     City
+0    Male  Chennai
+1  Female  Madurai
+2    Male   Trichy
+3  Female  Chennai
+Encoded Dataset:
+   Gender     City  Gender_Encoded  City_Chennai  City_Madurai  City_Trichy
+0    Male  Chennai               1           1.0           0.0          0.0
+1  Female  Madurai               0           0.0           1.0          0.0
+2    Male   Trichy               1           0.0           0.0          1.0
+3  Female  Chennai               0           1.0           0.0          0.0
+Note: LabelEncoder assigns numbers to categories alphabetically. OneHotEncoder creates separate binary columns for categories.
+5. Train/Test Split – Important ML Concept
+Before training a Machine Learning model, we divide the dataset into two parts.
+- Training data: Used to teach the ML model.
+- Testing data: Used to evaluate how well the model performs on unseen data.
+Example: 80% Training and 20% Testing
+80% Training
+20%
+Illustrative split of a dataset.
+Python Program:
+from sklearn.model_selection import train_test_split
+X = [[20], [25], [30], [35], [40]]
+y = [0, 0, 1, 1, 1]
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+print("Training Data:", X_train)
+print("Testing Data:", X_test)
+print("Training Labels:", y_train)
+print("Testing Labels:", y_test)
+Explanation:
+- X = Input features.
+- y = Target values.
+- test_size=0.2 = 20% testing data.
+- random_state=42 = Reproducible splitting.
